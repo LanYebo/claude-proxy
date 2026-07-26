@@ -1,0 +1,40 @@
+{
+  "proxy": {
+    "host": "127.0.0.1",
+    "port": 8080
+  },
+  "target": {
+    "host": "api.anthropic.com",
+    "port": 443,
+    "protocol": "https"
+  },
+  "retry": {
+    "enabled": true,
+    "max_retries": 10,
+    "base_delay_seconds": 0.5,
+    "max_delay_seconds": 300,
+    "jitter_factor": 0.25,
+    "retryable_status_codes": [429, 503, 529],
+    "retryable_methods": ["GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS"]
+  },
+  "timeout": {
+    "connect_seconds": 30,
+    "request_seconds": 120,
+    "idle_seconds": 30
+  },
+  "logging": {
+    "level": "INFO",
+    "request_file": "logs/proxy-request.log",
+    "error_file": "logs/proxy-error.log",
+    "access_file": "logs/proxy-access.log",
+    "console": false,
+    "max_file_size_mb": 10,
+    "backup_count": 5,
+    "format": "%(asctime)s [%(levelname)s] %(message)s",
+    "date_format": "%Y-%m-%d %H:%M:%S"
+  },
+  "metrics": {
+    "enabled": true,
+    "port": 9090
+  }
+}
